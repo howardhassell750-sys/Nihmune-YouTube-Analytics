@@ -1,39 +1,157 @@
-# Nihmune YouTube Analytics
+# NUMI | Creator Intelligence
 
-## Project Overview
-An independent data analytics project analyzing
-Akuma Nihmune's YouTube channel performance,
-audience engagement, and growth opportunities.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-003B57?logo=sqlite&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
 
-## Business Objectives
-- Identify top-performing videos.
-- Analyze content trends.
-- Measure audience engagement.
-- Identify growth opportunities.
-- Provide data-driven recommendations.
+## YouTube Data Analytics & Business Intelligence
 
-## Tools and Technologies
-- Python
-- SQL
-- Pandas
-- Power BI
-- YouTube Data API
+An independent, end-to-end data analytics project
+examining Akuma Nihmune's YouTube ecosystem through
+Python, SQL, API integration and interactive
+data visualization.
 
-## Project Status
-In Development
+[View Business Report](BUSINESS_REPORT.md) |
+[View SQL Queries](analysis.sql) |
+[View Dashboard Code](app.py)
+
+---
+
+## Project Highlights
+
+| KPI | Results |
+|---|---:|
+| Videos analyzed | 860 |
+| Lifetime video views | 70,948,302 |
+| Combined reported subscribers | 557,000 |
+| Channels analyzed | 2 |
+| Duplicate video IDs | 0 |
+| Missing values | 0 |
+| Highest qualifying engagement | 19.43% |
+
+Data snapshot collected December 24, 2026.
+
+---
+
+## Business Problem
+
+How can a digital content creator identify
+high-performing content, improve audience
+engagement and make informed publishing decisions?
+
+This project investigates those questions using
+publicly available YouTube performance data.
+
+## Technical Architecture
+
+YouTube Data API v3
+→ Python
+→ Pandas
+→ CSV
+→ SQLite
+→ SQL Analysis
+
+The Streamlit dashboard reads the collected CSV files.
+
+## Technology Stack
+
+| Technology | Application |
+|---|---|
+| Python | Automated data extraction |
+| SQL | Business intelligence queries |
+| SQLite | Relational database |
+| Pandas | Data preparation and validation |
+| Plotly | Interactive visualizations |
+| Streamlit | Dashboard development |
+| GitHub | Version control and documentation |
+
+## Channel Performance
+
+| Metric | Main Channel | Second Channel |
+|---|---:|---:|
+| Videos | 205 | 655 |
+| Views | 40,445,247 | 30,503,055 |
+| Average views | 197,294 | 46,570 |
+| Engagement | 4.24% | 6.04% |
+
+## Key Business Insights
+
+- The main channel averaged 4.24 times as
+  many lifetime views per video.
+- The second channel achieved a 1.80 percentage
+  point engagement advantage.
+- Music covers represented 60% of the ten
+  most-viewed videos.
+- The highest individual engagement rate among
+  videos with at least 10,000 views was 19.43%.
+- The second channel published 29 collected
+  videos during June 2026.
+
+## Strategic Recommendations
+
+- Test additional music-related content.
+- Experiment with personality-driven storytelling.
+- Evaluate cross-channel promotion.
+- Monitor publishing frequency.
+- Compare video performance at consistent ages.
+
+## Data Quality
+
+- 860 unique video identifiers.
+- Zero duplicate video IDs.
+- Zero detected missing values.
+- Channel-level video counts differ from
+  collected records by one per channel.
+
+## Dashboard
+
+Interactive dashboard developed using
+Streamlit and Plotly.
+
+Dashboard screenshots and public deployment
+are planned.
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| collect.py | YouTube API extraction |
+| app.py | Interactive dashboard |
+| analysis.sql | SQL analysis |
+| BUSINESS_REPORT.md | Business findings |
+| requirements.txt | Python dependencies |
+
+## Running the Project
+
+1. Clone the repository.
+2. Create a Python virtual environment.
+3. Install dependencies using
+   `pip install -r requirements.txt`.
+4. Configure the YOUTUBE_API_KEY environment
+   variable with your own restricted API key.
+5. Run `python collect.py`.
+6. Run `streamlit run app.py`.
+
+## Limitations
+
+Lifetime views are influenced by publication
+date and content format. Public YouTube data
+does not provide private audience retention,
+revenue or click-through metrics.
 
 ## About the Analyst
-Google Data Analytics Certified.
-Skilled in Python and SQL.
-Specializing in creator analytics and business
-intelligence.
+
+Google Data Analytics Certified
+
+Skills include Python, SQL, data visualization,
+API integration and business intelligence.
+
+Professional interests include creator analytics,
+social media analytics and digital entertainment.
 
 ## Disclaimer
-This is an independent portfolio project and is
-not officially affiliated with Akuma Nihmune.
-3. Commit changes
-Click the green Commit changes button and confirm your changes.
-One more thing I noticed
-You uploaded nihmune-youtube-analytics.zip directly to GitHub.
 
-We'll handle that next. For now, click the pencil icon and send me another screenshot once the editor opens. I'll guide you from there.
+This independent portfolio project is not
+officially affiliated with Akuma Nihmune.
