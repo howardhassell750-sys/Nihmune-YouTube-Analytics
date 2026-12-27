@@ -5,10 +5,32 @@ from pathlib import Path
 st.set_page_config(page_title='Numi Intelligence',layout='wide')
 st.title('NUMI | Creator Intelligence')
 st.caption('Independent portfolio project • Public YouTube data')
-if not Path('data/videos.csv').exists():
-    st.info('Run python collect.py with a YouTube API key to load real data.')
+import os
+import collect
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def load_youtube_data():
+    if os.getenv("YOUTUBE_API_KEY"):
+        try:
+            collect.main()
+        except Exception:
+            return None
+
+    if Path("data/videos.csv").exists():
+        return pd.read_csv("data/videos.csv")
+
+    return None
+
+with st.spinner("Loading Nihmune YouTube analytics..."):
+    df = load_youtube_data()
+
+if df is None:
+    st.error(
+        "Unable to load YouTube data. Check API configuration."
+    )
     st.stop()
-df=pd.read_csv('data/videos.csv')
+
+st.success("YouTube analytics data loaded successfully!")
 for col in ['views','likes','comments']: df[col]=pd.to_numeric(df[col],errors='coerce')
 df['published_at']=pd.to_datetime(df['published_at'],utc=True)
 channels=st.multiselect('Channels',df.channel.unique(),default=list(df.channel.unique()))
