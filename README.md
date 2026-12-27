@@ -107,11 +107,37 @@ The Streamlit dashboard reads the collected CSV files.
 
 ## Dashboard
 
-Interactive dashboard developed using
-Streamlit and Plotly.
+Interactive analytics dashboard developed using
+Python, Streamlit, Pandas and Plotly.
 
-Dashboard screenshots and public deployment
-are planned.
+### Top 15 Videos by Lifetime Views
+
+![Top Performing Videos](top-15-videos-by-lifetime-views.png)
+
+The main channel accounts for 8 of the 10
+most-viewed videos. Music covers represent
+60% of the top 10.
+
+### Monthly Upload Frequency
+
+![Monthly Upload Counts](monthly-upload-counts.png)
+
+The second channel reached 29 uploads in
+June 2026, its highest monthly publishing
+volume in the collected dataset.
+
+### Median Lifetime Views by Publication Month
+
+![Median Lifetime Views](median-lifetime-views-by-publication-mon.png)
+
+The main channel demonstrates greater
+variation in median lifetime views across
+publication months.
+
+Older videos have had more time to accumulate
+views, which limits direct comparisons.
+
+---
 
 ## Repository Structure
 
