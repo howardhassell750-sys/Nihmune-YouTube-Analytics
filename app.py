@@ -32,13 +32,28 @@ try:
 except requests.exceptions.HTTPError as error:
     status = error.response.status_code
 
-    if status == 400:
-        st.error("HTTP 400: Check API key or request settings.")
-    elif status == 403:
-        st.error("HTTP 403: Check API restrictions, permissions or quota.")
-    else:
-        st.error(f"YouTube API returned HTTP {status}.")
+            try:
+        details = error.response.json()["error"]
+        reason = details["errors"][0]["reason"]
+        if details.get("details"):
+            reason = details["details"][0].get("reason", reason)
+    except (ValueError, KeyError, IndexError, TypeError):
+        reason = "Unknown"
 
+    safe_reasons = {
+        "keyInvalid", "API_KEY_INVALID",
+        "API_KEY_EXPIRED", "invalidPageToken",
+        "invalidParameter", "badRequest",
+        "quotaExceeded", "accessNotConfigured",
+        "SERVICE_DISABLED", "API_KEY_SERVICE_BLOCKED",
+        "incompatibleParameters", "invalidFilters",
+        "missingRequiredParameter", "forbidden"
+    }
+
+    if reason not in safe_reasons:
+        reason = "Unrecognized API error"
+
+    st.error(f"HTTP {status} — {reason}")
     st.stop()
 
 except requests.exceptions.RequestException:
