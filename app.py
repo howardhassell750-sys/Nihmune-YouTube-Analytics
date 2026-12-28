@@ -32,7 +32,11 @@ try:
 except requests.exceptions.HTTPError as error:
     status = error.response.status_code
 
-            try:
+        
+       
+
+    
+    try: 
         details = error.response.json()["error"]
         reason = details["errors"][0]["reason"]
         if details.get("details"):
