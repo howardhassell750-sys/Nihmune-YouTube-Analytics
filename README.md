@@ -1,5 +1,5 @@
 # NUMI | Creator Intelligence
-
+[![Live Dashboard](https://img.shields.io/badge/Live_Interactive_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://numi-creator-intelligence.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-005C84?style=flat)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
