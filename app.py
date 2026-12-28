@@ -7,27 +7,46 @@ st.title('NUMI | Creator Intelligence')
 st.caption('Independent portfolio project • Public YouTube data')
 import os
 import collect
+import requests
+
+try:
+    api_key = st.secrets["YOUTUBE_API_KEY"].strip()
+except (KeyError, FileNotFoundError):
+    api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
+
+if not api_key:
+    st.error("API key missing from Streamlit Secrets.")
+    st.stop()
+
+os.environ["YOUTUBE_API_KEY"] = api_key
 
 @st.cache_data(ttl=21600, show_spinner=False)
 def load_youtube_data():
-    if os.getenv("YOUTUBE_API_KEY"):
-        try:
-            collect.main()
-        except Exception:
-            return None
+    collect.main()
+    return pd.read_csv("data/videos.csv")
 
-    if Path("data/videos.csv").exists():
-        return pd.read_csv("data/videos.csv")
+try:
+    with st.spinner("Loading YouTube analytics..."):
+        df = load_youtube_data()
 
-    return None
+except requests.exceptions.HTTPError as error:
+    status = error.response.status_code
 
-with st.spinner("Loading Nihmune YouTube analytics..."):
-    df = load_youtube_data()
+    if status == 400:
+        st.error("HTTP 400: Check API key or request settings.")
+    elif status == 403:
+        st.error("HTTP 403: Check API restrictions, permissions or quota.")
+    else:
+        st.error(f"YouTube API returned HTTP {status}.")
 
-if df is None:
-    st.error(
-        "Unable to load YouTube data. Check API configuration."
-    )
+    st.stop()
+
+except requests.exceptions.RequestException:
+    st.error("Network connection to YouTube failed.")
+    st.stop()
+
+except Exception as error:
+    st.error(f"Collection failed: {type(error).__name__}")
     st.stop()
 
 st.success("YouTube analytics data loaded successfully!")
